@@ -1,0 +1,108 @@
+@import url('https://fonts.cdnfonts.com/css/euclid-circular-a');
+
+@import "tailwindcss";
+
+/* =========================
+    ROOT VARIABLES
+   ========================= */
+:root {
+    --primary: #384687;
+    --success: #014847;
+    --danger: #EE5D50;
+    --dark: #1D2329;
+    --secondary: #F6FDFF;
+    --border-color: #F6FAFF;
+
+    --font-sans: 'Euclid Circular A', sans-serif !important;
+
+    --text-xs: 0.75rem;
+    --text-sm: 0.875rem;
+    --text-md: 15px;
+    --text-lg: 1.125rem;
+    --text-xl: 1.25rem;
+    --text-2xl: 1.5rem;
+    --text-3xl: 1.875rem;
+    --text-4xl: 2.25rem;
+    --text-5xl: 3rem;
+
+    --background: #ffffff;
+    --foreground: #171717;
+}
+
+/* =========================
+    THEME VARIABLES
+   ========================= */
+@theme {
+    --color-primary: var(--primary);
+    --color-success: var(--success);
+    --color-danger: var(--danger);
+    --color-dark: var(--dark);
+    --color-secondary: var(--secondary);
+    --color-border: var(--border-color);
+
+    --font-sans: var(--font-sans);
+
+    --text-xs: var(--text-xs);
+    --text-sm: var(--text-sm);
+    --text-base: var(--text-md);
+    --text-lg: var(--text-lg);
+    --text-xl: var(--text-xl);
+    --text-2xl: var(--text-2xl);
+    --text-3xl: var(--text-3xl);
+    --text-4xl: var(--text-4xl);
+    --text-5xl: var(--text-5xl);
+}
+
+@theme inline {
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+}
+
+/* =========================
+    BASE STYLES
+   ========================= */
+body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    font-weight: 400;
+    font-size: var(--text-md);
+}
+
+.group:hover .bg-quick-link-hover {
+    opacity: 1;
+}
+
+.bg-quick-link-hover {
+    opacity: 0;
+    border-width: 2px;
+    border-color: transparent;
+    border-radius: 0.75rem;
+    background:
+        linear-gradient(var(--quick-links-hover-bg, var(--color-sky-50)), var(--quick-links-hover-bg, var(--color-sky-50))) padding-box,
+        linear-gradient(to top, var(--color-indigo-400), var(--color-cyan-400), var(--color-sky-500)) border-box;
+    position: absolute;
+    inset: -1px;
+    transition: opacity 0.3s ease;
+}
+
+.go3958317564 {
+    font-size: 12px !important;
+    font-weight: 400 !important;
+    margin: 4px 8px !important;
+}
+
+
+/* =========================
+    COMPONENTS
+   ========================= */
+@layer components {
+    .form-control {
+        @apply py-3.5 px-3 focus:outline-none focus:ring-0 block outline-none border border-border w-full rounded-lg text-xs text-black focus:shadow-md focus:border placeholder:text-xs
+    }
+}
+
+/* =========================
+    UTILITIES
+   ========================= */
+@layer utilities {}
